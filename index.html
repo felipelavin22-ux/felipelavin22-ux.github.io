@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Desarrollador web freelance. Sitios institucionales, landing pages e integraciones con IA, con mirada analítica de ingeniería.">
+  <title>Felipe Lavin Piriz — Desarrollador Web Freelance</title>
+  <link rel="canonical" href="https://felipelavin22-ux.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Felipe Lavin Piriz — Desarrollador Web Freelance">
+  <meta property="og:description" content="Sitios institucionales, landing pages e integraciones con IA para profesionales y pequeñas empresas.">
+  <meta property="og:url" content="https://felipelavin22-ux.github.io/">
+  <meta property="og:image" content="https://felipelavin22-ux.github.io/logo-dev.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#080C26">
+  <link rel="icon" type="image/png" href="logo-dev.png">
+  <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Aplica el tema guardado antes de pintar, para que no parpadee.
+    try { if (localStorage.getItem('felipe-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+
+  <!--
+    Portafolio integrado en un único index.html (HTML/CSS/JS vanilla, sin dependencias).
+    Las animaciones están implementadas en CSS/JS vanilla, inspiradas en:
+    Aceternity UI: Minimal Portfolio, Resizable Navbar, Typewriter Effect, Timeline.
+    Uiverse: Tooltip de MrBishtji y Switch de r7chardgh.
+    21st.dev: "Synapse Folio" (ai-designer-blueprint-portfolio-template) y "Marginalia"
+    (designer-cv-portfolio-template), ambos de Kedhareswer Naidu, licencia MIT:
+    paleta blueprint, papel cuadriculado, etiquetas §, trazos de lápiz, subrayados y
+    óvalos a mano, y la presentación de proyectos en mazo + casos de estudio.
+    Las ilustraciones (columna jónica, búho de Atenea, laurel, icosaedro, templo y meandro)
+    son SVG originales dibujados para este sitio.
+    Se mantienen los créditos/enlaces de referencia de los componentes utilizados como inspiración.
+  -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.pen{stroke-dashoffset:0!important}.write{clip-path:none!important}.case-shot{clip-path:none!important}</style></noscript>
+  <style>
+    /* ===== Fuentes locales (sin terceros) ===== */
+    @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-greek-wght-normal.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+    @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-greek-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+    @font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+    @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Caveat;src:url(fonts/caveat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+    /* ===== Tokens: paleta blueprint (modo noche por defecto / modo día) ===== */
+    :root{
+      --bg:#080C26;--paper:#0C1236;--soft:#121948;--ink:#A9B6FF;--deep:#E6EAFF;
+      --pen:#C9D1FF;--muted:rgba(230,234,255,.68);--dim:rgba(230,234,255,.46);
+      --line:rgba(169,182,255,.13);--line2:rgba(169,182,255,.40);
+      --on-ink:#080C26;--shadow:0 30px 80px rgba(0,0,0,.35);
+      --ease:cubic-bezier(.22,1,.36,1);--draw:cubic-bezier(.65,0,.35,1);
+      --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+      --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+      --hand:Caveat,"Segoe Print","Bradley Hand",cursive;
+      --cell:56px;
+    }
+    html[data-theme="light"]{
+      --bg:#FBFBFE;--paper:#FFFFFF;--soft:#E9ECFB;--ink:#1F2FB0;--deep:#0B1240;
+      --pen:#2A3DD6;--muted:rgba(11,18,64,.70);--dim:rgba(11,18,64,.50);
+      --line:rgba(31,47,176,.14);--line2:rgba(31,47,176,.42);
+      --on-ink:#FFFFFF;--shadow:0 30px 80px rgba(11,18,64,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg);overflow-x:hidden}
+    @supports (overflow:clip){html,body{overflow-x:clip}}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--deep);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+    a{color:inherit;text-decoration:none} button{font:inherit;color:inherit}
+    img{max-width:100%;height:auto;display:block}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+    ::selection{background:var(--ink);color:var(--on-ink)}
+    :focus-visible{outline:2px dashed var(--ink);outline-offset:4px;border-radius:2px}
+    .container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+    .hand{font-family:var(--hand);font-weight:500;color:var(--pen);line-height:1.05}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+    /* ===== Trazo de lápiz: todo path con pathLength="1" se dibuja al entrar en pantalla ===== */
+    .pen{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--dur,1.3s) var(--draw) var(--d,0s)}
+    .in .pen,.pen.in{stroke-dashoffset:0}
+    .art .pen{stroke:var(--ink);stroke-width:1.25}
+    .art .pen.fill-dot{fill:var(--ink);fill-opacity:0;transition:stroke-dashoffset var(--dur,1.3s) var(--draw) var(--d,0s),fill-opacity .5s ease calc(var(--d,0s) + .9s)}
+    .art.in .pen.fill-dot{fill-opacity:1}
+    /* Escritura a mano: se revela de izquierda a derecha */
+    .write{display:inline-block;clip-path:inset(-20% 100% -20% 0);transition:clip-path var(--wdur,.9s) linear var(--wd,.2s)}
+    .in .write,.write.in{clip-path:inset(-20% -4% -20% 0)}
+    /* Subrayados y óvalos sobre información clave */
+    .mk{position:relative;display:inline-block;white-space:normal;z-index:0}
+    .mk>svg{position:absolute;overflow:visible;pointer-events:none;z-index:-1}
+    .mk .pen{stroke-width:1.8;--dur:.9s}
+    .mk[data-mk="u"],.mk[data-mk="hl"]{white-space:nowrap}
+    .mk[data-mk="hl"]>svg .pen{stroke:rgba(169,182,255,.30);stroke-width:12;stroke-linecap:butt}
+    html[data-theme="light"] .mk[data-mk="hl"]>svg .pen{stroke:#D3D9FB}
+
+    /* ===== Navbar redimensionable ===== */
+    .site-header{position:fixed;inset:0 0 auto;z-index:80;padding:14px 0;transition:padding .35s var(--ease)}
+    .nav-wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 12px 10px 14px;border:1px solid transparent;transition:.35s var(--ease)}
+    .site-header.scrolled{padding:8px 0}
+    .site-header.scrolled .nav-wrap{width:min(1040px,calc(100% - 24px));background:color-mix(in oklab,var(--bg) 82%,transparent);border-color:var(--line2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:6px 6px 0 var(--soft)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--paper);overflow:hidden}
+    .brand-mark img{width:26px;height:26px;object-fit:contain}
+    .brand-name{font-family:var(--serif);font-size:1.08rem;white-space:nowrap}
+    .nav-links{display:flex;align-items:center;gap:2px}
+    .nav-link{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:9px 10px;transition:color .25s}
+    .nav-link:after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+    .nav-link:hover,.nav-link.active{color:var(--deep)}
+    .nav-link:hover:after,.nav-link.active:after{transform:scaleX(1)}
+    .nav-cta{border:1px solid var(--line2);color:var(--deep);margin-left:8px}
+    .nav-cta:after{display:none}
+    .nav-cta:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+    .nav-toggle{display:none;width:42px;height:42px;border:1px solid var(--line2);background:var(--paper);cursor:pointer;place-items:center;gap:4px;padding:11px 10px}
+    .nav-toggle span{display:block;width:20px;height:1.5px;background:var(--deep);transition:.3s}
+    .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+    /* ===== Switch de tema (Uiverse · r7chardgh), recoloreado. OFF = noche / ON = día ===== */
+    .theme-switch{position:fixed;right:22px;bottom:22px;z-index:90}
+    .theme-switch input{position:absolute;opacity:0;width:1px;height:1px}
+    .switch{--w:66px;position:relative;width:var(--w);height:34px;display:block;border-radius:999px;background:#121948;border:1px solid rgba(169,182,255,.4);cursor:pointer;transition:.35s;box-shadow:4px 4px 0 rgba(169,182,255,.16)}
+    .switch:before{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#E6EAFF;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:.4s var(--ease)}
+    .switch:after{content:"☾";position:absolute;right:9px;top:4px;color:#A9B6FF;font-size:16px}
+    #theme-toggle:checked + .switch{background:#E9ECFB;border-color:rgba(31,47,176,.42);box-shadow:4px 4px 0 rgba(31,47,176,.14)}
+    #theme-toggle:checked + .switch:before{transform:translateX(32px);background:#1F2FB0}
+    #theme-toggle:checked + .switch:after{content:"☀";left:9px;right:auto;color:#1F2FB0}
+    #theme-toggle:focus-visible + .switch{outline:2px dashed var(--ink);outline-offset:4px}
+
+    /* ===== Botones ===== */
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 20px;border:1px solid var(--ink);font-size:.92rem;font-weight:500;letter-spacing:-.005em;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s,color .3s;cursor:pointer;background:none}
+    .btn-primary{background:var(--ink);color:var(--on-ink)}
+    .btn-primary:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--soft)}
+    .btn-ghost{color:var(--deep);border-color:var(--line2)}
+    .btn-ghost:hover{border-color:var(--ink);background:var(--soft)}
+
+    /* ===== Hero sobre papel cuadriculado ===== */
+    .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden;isolation:isolate}
+    .grid-paper{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:var(--cell) var(--cell);background-position:-1px -1px;-webkit-mask-image:radial-gradient(120% 90% at 60% 40%,#000 40%,transparent 85%);mask-image:radial-gradient(120% 90% at 60% 40%,#000 40%,transparent 85%)}
+    .grid-cell{position:absolute;z-index:-1;left:0;top:0;width:var(--cell);height:var(--cell);background:var(--soft);border:1px solid var(--line2);opacity:0;transition:opacity .4s,transform .18s var(--ease);pointer-events:none}
+    .hero:hover .grid-cell{opacity:.9}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,6vw,90px);align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid var(--line2);background:var(--paper);color:var(--muted)}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 rgba(61,220,151,.55);animation:pulse 2.2s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+    .hero-title{margin:26px 0 24px;font-size:clamp(3rem,7.4vw,6.4rem);line-height:.98;letter-spacing:-.035em;min-height:2em}
+    #typewriter-plain{display:block}
+    .tw-accent{font-style:italic;color:var(--ink);padding-right:.08em}
+    .tw-accent.mk>svg .pen{stroke-width:2.2;--dur:1.1s}
+    .cursor{display:inline-block;width:.06em;height:.82em;margin-left:.06em;vertical-align:-.06em;background:var(--ink);animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .hero-sub{max-width:58ch;color:var(--muted);font-size:1.06rem;opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    .hero-sub.in{opacity:1;transform:none}
+    .hero-sub strong{color:var(--deep);font-weight:500}
+    .hero .hero-actions{margin-top:32px}
+    .hero-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--dim)}
+    .hero-scroll span{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drop 2s var(--ease) infinite}
+    @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+    /* Tablero con la foto, la ficha y el icosaedro */
+    .hero-card-wrap{justify-self:end;width:100%;max-width:372px}
+    .hero-board{position:relative;padding:28px 0 0 28px}
+    .board-tag{position:absolute;left:28px;top:0;display:flex;gap:10px;align-items:center;color:var(--ink)}
+    .board-tag b{font-weight:400;padding:3px 7px;background:var(--ink);color:var(--on-ink)}
+    .hero-card{position:relative;background:var(--paper);border:1px solid var(--line2);padding:7px;box-shadow:12px 12px 0 var(--soft);transition:transform .5s var(--ease)}
+    .avatar{position:relative;aspect-ratio:1122/1060;width:100%;overflow:hidden;background:#78b0c6}
+    .hero-card:hover .cari{transform:scale(1.025)}
+    .cari{transition:transform .7s var(--ease);transform-origin:50% 40%}
+    /* Caricatura animada por capas: fondo · cabeza (gira sobre el cuello) · cuerpo encima */
+    .cari{position:absolute;left:0;top:0;width:100%;aspect-ratio:1122/1402;overflow:hidden;background:#78b0c6}
+    .cari-l{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .cari-head{position:absolute;inset:0;transform-origin:52.4% 74.5%;animation:cariHead 8s ease-in-out infinite;will-change:transform}
+    .cari-body{transform-origin:50% 100%;animation:cariBreath 4.6s ease-in-out infinite}
+    .cari-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:cariBlink 5.4s infinite}
+    @keyframes cariHead{0%,100%{transform:rotate(0) translateY(0)}18%{transform:rotate(-1.8deg) translateY(-.3%)}40%{transform:rotate(-1.2deg) translateY(-.1%)}62%{transform:rotate(1.4deg) translateY(-.25%)}82%{transform:rotate(.4deg) translateY(0)}}
+    @keyframes cariBreath{50%{transform:scaleY(1.006)}}
+    @keyframes cariBlink{0%,90%{transform:scaleY(0)}91.5%{transform:scaleY(1)}93%{transform:scaleY(0)}95.5%{transform:scaleY(0)}97%{transform:scaleY(1)}98.5%,100%{transform:scaleY(0)}}
+    @media (prefers-reduced-motion:reduce){.cari-head,.cari-body,.cari-lid{animation:none}}
+    .sel{position:absolute;inset:8px;pointer-events:none;border:1px solid var(--ink)}
+    .sel i{position:absolute;width:7px;height:7px;background:var(--paper);border:1px solid var(--ink)}
+    .sel i:nth-child(1){left:-4px;top:-4px}.sel i:nth-child(2){right:-4px;top:-4px}.sel i:nth-child(3){left:-4px;bottom:-4px}.sel i:nth-child(4){right:-4px;bottom:-4px}
+    .hero-meta{list-style:none;margin:0;padding:0}
+    .hero-meta li{position:relative;display:flex;gap:11px;align-items:center;padding:8px 8px;border-top:1px solid var(--line)}
+    .hero-meta li:first-child{border-top:0;margin-top:6px}
+    .hero-meta li:before{content:"";position:absolute;inset:0;background:var(--soft);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:0}
+    .hero-meta li:hover:before{transform:scaleX(1)}
+    .hero-meta li>*{position:relative;z-index:1}
+    .meta-icon{width:28px;height:28px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);color:var(--ink)}
+    .meta-icon svg{width:16px;height:16px}
+    .meta-text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+    .meta-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+    .meta-value{font-size:.86rem;color:var(--deep)}
+    .ico{position:absolute;right:-44px;top:-34px;width:170px;height:170px;z-index:2;pointer-events:none;overflow:visible}
+    .ico line{stroke:var(--ink);stroke-width:1;opacity:.85}
+    .ico circle{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+    .ico-label{position:absolute;right:-30px;top:-52px;z-index:2;color:var(--dim);font-size:10px}
+    .hn-photo{position:absolute;left:-108px;top:44%;z-index:3;display:flex;flex-direction:column;align-items:flex-end;transform:rotate(-6deg)}
+    .hn-photo .hand{font-size:1.65rem}
+    .hn-photo svg{width:78px;height:52px;margin-right:-30px}
+
+    /* ===== Secciones ===== */
+    .section{position:relative;padding:clamp(90px,11vw,150px) 0}
+    .section-alt{background:color-mix(in oklab,var(--paper) 55%,var(--bg));border-block:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;margin-bottom:clamp(44px,6vw,72px)}
+    .section-index{display:inline-block;color:var(--ink);margin-bottom:16px}
+    .section-title{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+    .swoosh{display:block;width:min(260px,62%);height:auto;aspect-ratio:300/26;margin-top:8px;overflow:visible}
+    .swoosh .pen{stroke-width:2.2;--dur:1s;--d:.25s;transition:stroke-dashoffset var(--dur) var(--draw) var(--d),d 1.1s var(--ease) 1s}
+    @supports (d:path("M0 0")){
+      .swoosh .pen{d:path("M4 18C13.7 16.2 42.3 6.7 62 7C81.7 7.3 102 20.2 122 20C142 19.8 162 6.2 182 6C202 5.8 223 18.7 242 19C261 19.3 287 9.8 296 8")}
+      .in .swoosh .pen{d:path("M4 19C13.7 18.5 42.3 16.8 62 16C81.7 15.2 102 14.5 122 14C142 13.5 162 13.1 182 13C202 12.9 223 14.2 242 13.5C261 12.8 287 9.8 296 9")}
+    }
+    .section-lead{max-width:60ch;margin-top:18px;color:var(--muted);font-size:1.04rem}
+    .sh-art{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .sh-art svg{width:clamp(96px,11vw,140px);height:auto;overflow:visible}
+    .sh-art figcaption{color:var(--dim);font-size:10px;white-space:nowrap}
+
+    /* Reveal genérico */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+    .reveal.in-view{opacity:1;transform:none}
+
+    /* ===== 01 Servicios: tabla blueprint ===== */
+    .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+    .service-card{position:relative;padding:30px 28px 32px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);background:transparent;transition:background .4s var(--ease)}
+    .service-card:before{content:attr(data-file);position:absolute;right:12px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim);text-transform:lowercase;opacity:0;transform:translateY(-4px);transition:.35s var(--ease)}
+    .service-card:after{content:"";position:absolute;inset:6px;border:1px solid var(--ink);opacity:0;transform:scale(.985);transition:.35s var(--ease);pointer-events:none}
+    .service-card:hover{background:var(--soft)}
+    .service-card:hover:before,.service-card:hover:after{opacity:1;transform:none}
+    .service-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--ink);margin-bottom:26px;background:var(--paper)}
+    .service-icon svg{width:22px;height:22px}
+    .service-card h3{font-size:1.5rem;margin-bottom:10px}
+    .service-card p{color:var(--muted);font-size:.95rem}
+    .service-link{display:inline-flex;gap:6px;align-items:center;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line2);padding-bottom:3px;transition:border-color .3s,gap .3s}
+    .service-link:hover{border-color:var(--ink);gap:10px}
+
+    /* ===== 02 Proyectos: mazo + casos de estudio (Marginalia) ===== */
+    .deck-wrap{position:relative;padding:62px 0 20px;margin-bottom:clamp(60px,8vw,110px)}
+    .deck-note{position:absolute;right:0;bottom:-34px;font-size:1.5rem;transform:rotate(-2deg);text-align:right}
+    .deck{display:flex;justify-content:center;gap:clamp(14px,3vw,46px)}
+    .deck-card{--px:0px;--py:0px;--pr:0deg;position:relative;flex:0 1 250px;display:flex;flex-direction:column;align-items:center;transform:translate(var(--px),var(--py)) rotate(var(--pr));transition:transform 1s var(--ease) calc(var(--k,0) * 110ms)}
+    .deck.in .deck-card{transform:none}
+    .deck-shot{display:block;width:100%;background:var(--paper);border:1px solid var(--line2);padding:6px;box-shadow:8px 8px 0 var(--soft);transition:transform .45s cubic-bezier(.2,.9,.2,1.25),box-shadow .45s var(--ease)}
+    .deck-shot span{display:flex;gap:4px;padding:0 2px 6px}
+    .deck-shot span i{width:6px;height:6px;border-radius:50%;border:1px solid var(--line2)}
+    .deck-shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;filter:grayscale(.35)}
+    .deck-card:hover .deck-shot,.deck-card:focus-visible .deck-shot{transform:translateY(-10px) rotate(-1deg);box-shadow:12px 14px 0 var(--soft)}
+    .deck-card:hover img{filter:none}
+    .deck-tag{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%) rotate(-4deg);display:flex;flex-direction:column;align-items:center;font-size:1.45rem;white-space:nowrap}
+    .deck-card:nth-child(even) .deck-tag{transform:translateX(-50%) rotate(4deg)}
+    .deck-tag svg{width:22px;height:26px}
+    .deck-label{margin-top:16px;display:flex;align-items:baseline;gap:10px}
+    .deck-label .mono{color:var(--ink)}
+    .deck-label .hand{font-size:1.6rem;color:var(--deep)}
+
+    .case{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,96px);align-items:center;padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
+    .case[data-flip="true"] .case-copy{order:2}
+    .case-num{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--ink)}
+    .case-num span{color:var(--dim)}
+    .case-title{font-size:clamp(2.3rem,4.6vw,3.9rem);margin:16px 0 20px}
+    .case-desc{color:var(--muted);max-width:56ch}
+    .case-callout{margin:26px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+    .case-callout .lbl{font-size:1.35rem;color:var(--dim)}
+    .case-callout .mk{font-size:1.55rem;padding:4px 10px}
+    .project-meta{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+    .project-meta li{position:relative;display:grid;grid-template-columns:86px 1fr;gap:14px;padding:10px 6px;border-bottom:1px solid var(--line);font-size:.93rem}
+    .project-meta li:before{content:"";position:absolute;inset:0;background:var(--soft);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1}
+    .project-meta li:hover:before{transform:scaleX(1)}
+    .project-meta li span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+    .project-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+    .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--line2);color:var(--ink)}
+    .case-visual{position:relative;perspective:1400px}
+    .case-shot{position:relative;display:block;width:100%;padding:0;text-align:left;cursor:zoom-in;background:var(--paper);border:1px solid var(--line2);box-shadow:18px 18px 0 var(--soft);transform-style:preserve-3d;transition:transform .5s var(--ease);clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--draw) .1s,transform .5s var(--ease)}
+    .case.in .case-shot{clip-path:inset(-40px -40px -40px -40px)}
+    .win-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line2);color:var(--dim)}
+    .win-bar i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line2)}
+    .win-bar em{font-style:normal;margin-left:8px;text-transform:lowercase}
+    .case-shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+    .case-private{align-self:center;color:var(--dim);border:1px dashed var(--line2);padding:8px 12px}
+    .preview-zoom{position:absolute;right:14px;bottom:14px;display:inline-flex;gap:7px;align-items:center;padding:8px 11px;background:var(--ink);color:var(--on-ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+    .preview-zoom svg{width:15px;height:15px}
+    .case-shot:hover .preview-zoom,.case-shot:focus-visible .preview-zoom{opacity:1;transform:none}
+    .case-note{position:absolute;z-index:3;display:flex;flex-direction:column;font-size:1.45rem;bottom:-56px;left:8%;transform:rotate(-4deg);align-items:flex-start}
+    .case[data-flip="true"] .case-note{left:auto;right:8%;align-items:flex-end;transform:rotate(4deg)}
+    .case-note svg{width:56px;height:40px}
+    .case[data-flip="true"] .case-note svg{transform:scaleX(-1)}
+
+    /* ===== 03 Cómo trabajo: meandro griego que conecta los pasos ===== */
+    .meander{display:block;width:100%;height:34px;margin-bottom:34px;overflow:visible}
+    .meander .pen{stroke:var(--ink);stroke-width:1.2;--dur:2.6s}
+    .process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-left:1px solid var(--line2)}
+    .process-step{position:relative;padding:6px 26px 10px;border-right:1px solid var(--line2)}
+    .process-num{display:block;font-family:var(--serif);font-style:italic;font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--ink);margin-bottom:18px;letter-spacing:0;text-transform:none}
+    .process-step h3{font-size:1.5rem;margin-bottom:10px}
+    .process-step p{color:var(--muted);font-size:.95rem}
+
+    /* ===== 04 Sobre mí ===== */
+    .about-grid{display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+    .about-art{position:relative;border:1px solid var(--line2);background:var(--paper);padding:26px;box-shadow:14px 14px 0 var(--soft)}
+    .about-art svg{width:100%;height:auto;overflow:visible}
+    .about-art figcaption{margin-top:12px;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+    .about-copy p{font-family:var(--serif);font-weight:300;font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.45;color:var(--deep)}
+    .about-copy p strong{font-weight:400;color:var(--ink)}
+    .about-copy .hand{display:block;margin-top:24px;font-size:1.6rem;transform:rotate(-2deg);transform-origin:left}
+
+    /* ===== 05 Habilidades: filas con trazo de lápiz hasta el nivel ===== */
+    .skills-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,90px);align-items:center}
+    .skills-grid{border-top:1px solid var(--line2)}
+    .skill-card{position:relative;display:grid;grid-template-columns:minmax(150px,.8fr) minmax(110px,.55fr) minmax(0,1.4fr);gap:20px;align-items:center;padding:18px 10px;border-bottom:1px solid var(--line2)}
+    .skill-card:before{content:"";position:absolute;inset:0;background:var(--soft);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);z-index:-1}
+    .skill-card:hover:before{transform:scaleX(1)}
+    .skill-name{display:flex;align-items:center;gap:14px}
+    .skill-icon,.skill-icon-fallback{width:34px;height:34px;flex:none;object-fit:contain;padding:5px;border:1px solid var(--line2);background:var(--paper);color:var(--ink)}
+    .skill-icon-fallback svg{width:100%;height:100%}
+    .skill-name h3{font-size:1.45rem}
+    .skill-level{font-size:1.45rem}
+    .skill-stroke{width:100%;height:18px;overflow:visible}
+    .skill-stroke .track{fill:none;stroke:var(--line2);stroke-width:1;stroke-dasharray:2 5}
+    .skill-stroke .pen{stroke-width:2.4;stroke:var(--ink);--dur:1.4s;--d:.2s}
+    .in .skill-stroke .pen{stroke-dashoffset:calc(1 - var(--w))}
+
+    /* ===== 06 Formación: línea de tiempo con progreso al hacer scroll ===== */
+    .timeline{position:relative;max-width:880px;margin-inline:auto;padding-left:44px}
+    .timeline-line{position:absolute;left:12px;top:6px;bottom:6px;width:1px;background:var(--line2)}
+    .timeline-progress{width:3px;margin-left:-1px;height:0;background:var(--ink);box-shadow:0 0 14px var(--ink)}
+    .timeline-item{position:relative;padding-bottom:22px}
+    .timeline-dot{position:absolute;left:-39px;top:26px;width:15px;height:15px;border:1px solid var(--ink);background:var(--bg);transform:rotate(45deg);transition:background .4s}
+    .timeline-item.in-view .timeline-dot{background:var(--ink)}
+    .timeline-card{position:relative;padding:22px 24px;border:1px solid var(--line2);background:var(--paper);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+    .timeline-card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--soft)}
+    .timeline-tag{display:inline-block;margin-bottom:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+    .timeline-tag.mk{padding:2px 8px}
+    .timeline-card h3{font-size:1.55rem}
+    .timeline-place{color:var(--muted);margin-top:4px}
+    .certificate-tab{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;cursor:zoom-in;transition:background .3s,border-color .3s}
+    .certificate-tab:hover{background:var(--soft);border-color:var(--ink)}
+
+    /* ===== 07 Contacto ===== */
+    .contact-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(36px,6vw,90px);align-items:center}
+    .contact-copy .section-head{display:block;margin-bottom:0}
+    .section-title-row{display:flex;align-items:center;gap:18px}
+    /* Logo animado (contacto): base + efectos SVG + burbuja flotante */
+    .contact-logo{flex:none;width:clamp(118px,12vw,168px);margin-left:clamp(10px,2vw,34px);padding:10px}
+    .lg{position:relative;width:80%;aspect-ratio:1/1;transition:transform .7s var(--ease)}
+    .contact-logo:hover .lg{transform:scale(1.04)}
+    .lg-orbit{position:absolute;left:-8%;top:-8%;width:116%;height:116%;overflow:visible;pointer-events:none}
+    .lg-orbit .ring{fill:none;stroke:var(--line2);stroke-width:1;stroke-dasharray:3 6}
+    .lg-orbit .ring2{fill:none;stroke:var(--line);stroke-width:1}
+    .lg-orbit .node{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+    .lg-orbit .node-core{fill:var(--ink)}
+    .lg-spin{transform-box:view-box;transform-origin:50% 50%;animation:lgSpin 22s linear infinite}
+    .lg-spin.rev{animation-duration:34s;animation-direction:reverse}
+    .lg-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#121a26;box-shadow:0 0 0 1px var(--line2),0 24px 60px rgba(8,12,38,.35)}
+    .lg-disc>img{position:absolute;inset:0;width:100%;height:100%}
+    .lg-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    .lg-bubble{left:8.5%!important;top:44%!important;width:18.5%!important;height:auto!important;inset:auto!important;transform-origin:30% 100%;animation:lgFloat 3.4s ease-in-out infinite alternate}
+    .lg-code rect{transform-box:fill-box;transform-origin:left center;animation:lgType 7s var(--t,0s) infinite both}
+    .lg-caret,.lg-caret2{animation:lgCaret 1s steps(1) infinite}
+    .lg-glow{animation:lgGlow 2.6s ease-in-out infinite alternate}
+    .lg-blink{opacity:0;animation:lgBlink 5.5s infinite}
+    .lg-waves path{opacity:0;animation:lgWave 1.8s ease-out infinite}
+    .lg-waves path:nth-child(3n+2){animation-delay:.25s}
+    .lg-waves path:nth-child(3n){animation-delay:.5s}
+    @keyframes lgSpin{to{transform:rotate(360deg)}}
+    @keyframes lgFloat{from{transform:translateY(2px) rotate(1.5deg)}to{transform:translateY(-6px) rotate(-3deg)}}
+    @keyframes lgType{0%{transform:scaleX(0);opacity:1}7%{transform:scaleX(1)}82%{transform:scaleX(1);opacity:1}90%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}
+    @keyframes lgCaret{50%{opacity:0}}
+    @keyframes lgGlow{from{opacity:.3}to{opacity:.95}}
+    @keyframes lgBlink{0%,94%{opacity:0}94.6%,97%{opacity:1}97.6%,100%{opacity:0}}
+    @keyframes lgWave{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+    .contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}
+    .contact-links{display:flex;align-items:center;gap:10px}
+    .contact-link{position:relative;width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--paper);color:var(--ink);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s}
+    .contact-link:hover,.contact-link:focus-visible{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--soft);background:var(--soft)}
+    .contact-link svg{width:22px;height:22px}
+    /* Tooltip (Uiverse · MrBishtji), adaptado */
+    .contact-link .tooltip{position:absolute;left:50%;bottom:calc(100% + 11px);transform:translate(-50%,8px) scale(.9);padding:6px 9px;background:var(--ink);color:var(--on-ink);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s var(--ease)}
+    .contact-link .tooltip:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--ink)}
+    .contact-link:hover .tooltip,.contact-link:focus-visible .tooltip{opacity:1;transform:translate(-50%,0) scale(1)}
+    .temple{margin:0;border:1px solid var(--line2);background:var(--paper);padding:26px 26px 18px;box-shadow:14px 14px 0 var(--soft)}
+    .temple svg{width:100%;height:auto;overflow:visible}
+    .temple figcaption{margin-top:14px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
+    .temple .greek{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--deep)}
+    .temple .mono{color:var(--dim);font-size:10px}
+
+    /* ===== Footer ===== */
+    .site-footer{padding:34px 0 90px;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem}
+    .footer-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .footer-legal{margin-top:14px;font-size:.8rem;max-width:80ch}
+
+    /* ===== Modal de imagen ===== */
+    .modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:25px;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
+    .modal.open{opacity:1;visibility:visible}
+    .modal-panel{position:relative;max-width:min(1100px,94vw);max-height:88vh;border:1px solid var(--line2);background:var(--paper);padding:8px;box-shadow:14px 14px 0 var(--soft);transform:scale(.96);transition:transform .35s var(--ease)}
+    .modal.open .modal-panel{transform:none}
+    .modal-panel img{max-height:calc(88vh - 16px);width:auto;margin:auto}
+    .modal-close{position:absolute;right:-14px;top:-14px;width:38px;height:38px;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);font-size:22px;line-height:1;cursor:pointer}
+
+    /* ===== Responsive ===== */
+    @media (max-width:1080px){
+      .hn-photo{display:none}
+      .ico{right:-14px;width:140px;height:140px}
+      .ico-label{right:-6px;top:-50px}
+    }
+    @media (max-width:960px){
+      .nav-toggle{display:grid}
+      .nav-links{position:absolute;left:12px;right:12px;top:calc(100% + 6px);flex-direction:column;align-items:stretch;padding:10px;background:var(--paper);border:1px solid var(--line2);box-shadow:8px 8px 0 var(--soft);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s var(--ease)}
+      .nav-links.open{opacity:1;visibility:visible;transform:none}
+      .nav-link{padding:12px 10px}
+      .nav-cta{margin:6px 0 0;text-align:center}
+      .site-header .nav-wrap{position:relative}
+      .hero-grid,.about-grid,.contact-wrap,.skills-wrap{grid-template-columns:minmax(0,1fr)}
+      .hero-card-wrap{justify-self:start;max-width:372px}
+      .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+      .case,.case[data-flip="true"]{grid-template-columns:minmax(0,1fr)}
+      .case[data-flip="true"] .case-copy{order:0}
+      .case-visual{order:-1}
+      .case-note{display:none}
+      .skills-art{display:none}
+      .about-art{max-width:340px}
+    }
+    @media (max-width:640px){
+      .container,.nav-wrap{width:calc(100% - 28px)}
+      .brand-name{font-size:1rem}
+      .hero{padding-top:110px}
+      .hero-title{font-size:clamp(2.6rem,13vw,3.6rem)}
+      .hero-board{padding-left:0}
+      .board-tag{left:0}
+      .ico{width:110px;height:110px;right:-6px;top:-22px}
+      .ico-label{display:none}
+      .section-head{grid-template-columns:minmax(0,1fr)}
+      .sh-art{display:none}
+      .contact-logo{width:96px;margin-left:4px;padding:6px}
+      .services-grid,.process-grid{grid-template-columns:minmax(0,1fr)}
+      .deck-wrap{padding-top:20px}
+      .deck-note,.deck-tag{display:none}
+      .deck{gap:22px 12px;flex-wrap:wrap}
+      .deck-card{flex:0 1 calc(50% - 6px)}
+      .deck-label{flex-direction:column;align-items:center;gap:0}
+      .deck-label .hand{font-size:1.2rem}
+      .skill-card{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px}
+      .skill-stroke{grid-column:1 / -1}
+      .project-meta li{grid-template-columns:70px 1fr}
+      .hero-scroll{display:none}
+      .theme-switch{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important}
+      .reveal,.hero-sub{opacity:1;transform:none;transition:none}
+      .pen{stroke-dashoffset:0;transition:none}
+      .in .skill-stroke .pen{stroke-dashoffset:calc(1 - var(--w))}
+      .skill-stroke .pen{stroke-dashoffset:calc(1 - var(--w))}
+      .write{clip-path:none;transition:none}
+      .deck-card{transform:none;transition:none}
+      .case-shot{clip-path:none;transition:none}
+      .grid-cell{display:none}
+      .lg-code rect,.lg-bubble,.lg-spin,.lg-glow{animation:none!important;transform:none;opacity:1}
+      .lg-blink,.lg-waves path{animation:none!important;opacity:0}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="#hero">
+        <span class="brand-mark"><img src="logo-dev.png" alt="Logo de Felipe Lavin Piriz" width="26" height="26"></span>
+        <span class="brand-name">Felipe Lavin Piriz</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a class="nav-link active" href="#services">Servicios</a>
+        <a class="nav-link" href="#project">Proyectos</a>
+        <a class="nav-link" href="#process">Cómo trabajo</a>
+        <a class="nav-link" href="#about">Sobre mí</a>
+        <a class="nav-link" href="#skills">Habilidades</a>
+        <a class="nav-link" href="#education">Formación</a>
+        <a class="nav-link nav-cta" href="#contact">Contacto</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- OFF = noche / ON = día -->
+  <div class="theme-switch" title="Cambiar entre modo noche y modo día">
+    <input id="theme-toggle" type="checkbox" aria-label="Modo día">
+    <label class="switch" for="theme-toggle"></label>
+  </div>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="grid-paper" aria-hidden="true"></div>
+      <div class="grid-cell" id="gridCell" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow mono"><i aria-hidden="true"></i>Disponible para nuevos proyectos</div>
+          <h1 class="hero-title"><span class="sr-only">Desarrollador Web Junior</span><span aria-hidden="true"><span id="typewriter-plain"></span><span class="tw-accent mk" data-mk="o" data-manual id="twAccent"><span class="typewriter" id="typewriter"></span></span><span class="cursor"></span></span></h1>
+          <p class="hero-sub" id="heroSub"><span class="hero-sub-inner">Ayudo a profesionales y pequeñas empresas a tener <span class="mk" data-mk="u">presencia digital</span>: sitios institucionales, landing pages e integraciones con IA. Formación en Ingeniería Electrónica + Tecnicatura en Desarrollo Web (UNLaM): una <span class="mk" data-mk="hl">mirada analítica</span> aplicada a resolver problemas web concretos.</span></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5491167214648" target="_blank" rel="noopener">Escribime por WhatsApp ↗</a>
+            <a class="btn btn-ghost" href="#project">Ver proyectos</a>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap reveal" style="--i:2">
+          <div class="hero-board">
+            <div class="board-tag mono" aria-hidden="true"><b>caricatura.anim</b><span>1122 × 1402 · en vivo</span></div>
+            <aside class="hero-card" id="heroCard">
+              <div class="avatar">
+<div class="cari" role="img" aria-label="Caricatura animada de Felipe Lavin Piriz">
+  <img class="cari-l" src="caricatura-fondo.webp" alt="" width="1122" height="1402" fetchpriority="high">
+  <div class="cari-head">
+    <img class="cari-l" src="caricatura-cabeza.webp" alt="" width="1122" height="1402">
+    <svg class="cari-l" viewBox="0 0 1122 1402" aria-hidden="true">
+      <defs>
+        <radialGradient id="cariLid" cx="50%" cy="28%" r="75%"><stop offset="0" stop-color="#f6b98e"/><stop offset=".55" stop-color="#e99a6b"/><stop offset="1" stop-color="#c8744a"/></radialGradient>
+        <clipPath id="cariLensL"><rect x="380" y="500" width="150" height="180"/></clipPath>
+      </defs>
+      <g clip-path="url(#cariLensL)"><g class="cari-lid"><ellipse cx="466" cy="591" rx="67" ry="53" fill="url(#cariLid)"/><path d="M401 604Q466 650 531 604" fill="none" stroke="#3a2015" stroke-width="6" stroke-linecap="round"/><path d="M412 572Q466 552 522 572" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/></g></g>
+      <g class="cari-lid"><ellipse cx="703" cy="577" rx="67" ry="53" fill="url(#cariLid)"/><path d="M638 590Q703 636 768 590" fill="none" stroke="#3a2015" stroke-width="6" stroke-linecap="round"/><path d="M650 558Q703 538 758 558" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <img class="cari-l cari-body" src="caricatura-cuerpo.webp" alt="" width="1122" height="1402">
+</div>
+              </div>
+              <div class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <ul class="hero-meta">
+                <li>
+                  <span class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M8 21h8M12 17v4"/></svg></span>
+                  <span class="meta-text"><span class="meta-label">Rol</span><span class="meta-value">Desarrollador Web Junior</span></span>
+                </li>
+                <li>
+                  <span class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></span>
+                  <span class="meta-text"><span class="meta-label">Disponibilidad</span><span class="meta-value">Freelance · trabajo remoto</span></span>
+                </li>
+                <li>
+                  <span class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                  <span class="meta-text"><span class="meta-label">Formación</span><span class="meta-value">Tecnicatura en Desarrollo Web — UNLaM</span></span>
+                </li>
+                <li>
+                  <span class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
+                  <span class="meta-text"><span class="meta-label">Enfoque</span><span class="meta-value">Frontend · IA · Backend</span></span>
+                </li>
+              </ul>
+            </aside>
+            <svg class="ico" id="ico" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+            <span class="ico-label mono" aria-hidden="true">icosaedro · Platón, Timeo</span>
+            <div class="hn-photo" data-draw aria-hidden="true">
+              <span class="hand write" style="--wd:2.6s">este soy yo</span>
+              <svg viewBox="0 0 78 52"><path class="pen" pathLength="1" style="--d:3.2s;--dur:.7s" d="M4 6C18 8 40 14 54 30C60 37 64 42 70 46"/><path class="pen" pathLength="1" style="--d:3.8s;--dur:.3s" d="M58 44L71 47L69 34"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll mono" aria-hidden="true">scroll<span></span></div>
+    </section>
+
+    <!-- ===== 01 Servicios ===== -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <header class="section-head reveal" data-draw>
+          <div>
+            <span class="section-index mono">§01 — Servicios</span>
+            <h2 class="section-title">Cómo puedo ayudarte</h2>
+            <svg class="swoosh" viewBox="0 0 300 26" aria-hidden="true"><path class="pen" pathLength="1" d="M4 19C13.7 18.5 42.3 16.8 62 16C81.7 15.2 102 14.5 122 14C142 13.5 162 13.1 182 13C202 12.9 223 14.2 242 13.5C261 12.8 287 9.8 296 9"/></svg>
+            <p class="section-lead">Desarrollo soluciones web para negocios que necesitan ordenar procesos, administrar información o <span class="mk" data-mk="u">integrar herramientas de IA</span> en sus productos.</p>
+          </div>
+          <figure class="sh-art" aria-hidden="true">
+            <svg class="art" data-draw viewBox="0 0 120 200">
+              <path class="pen" pathLength="1" d="M18 22H102V30H18Z"/>
+              <path class="pen" pathLength="1" d="M24 30C10 30 8 50 22 52C32 53 34 42 26 40C21 39 20 46 24 46"/>
+              <path class="pen" pathLength="1" d="M96 30C110 30 112 50 98 52C88 53 86 42 94 40C99 39 100 46 96 46"/>
+              <path class="pen" pathLength="1" d="M28 31Q60 46 92 31"/>
+              <path class="pen" pathLength="1" d="M32 52H88"/>
+              <path class="pen" pathLength="1" d="M34 54V150M86 54V150"/>
+              <path class="pen" pathLength="1" d="M45 60V144M54 60V144M66 60V144M75 60V144"/>
+              <path class="pen" pathLength="1" d="M26 150H94M22 156H98V164H22Z"/>
+              <path class="pen" pathLength="1" d="M40 164V176L30 186M60 164V190M80 164V176L90 186"/>
+              <circle class="pen fill-dot" pathLength="1" cx="28" cy="188" r="3"/>
+              <circle class="pen fill-dot" pathLength="1" cx="60" cy="193" r="3"/>
+              <circle class="pen fill-dot" pathLength="1" cx="92" cy="188" r="3"/>
+            </svg>
+            <figcaption class="mono">fig.01 · columna_jónica.svg</figcaption>
+          </figure>
+        </header>
+        <div class="services-grid">
+          <article class="service-card reveal" data-file="institucional.html"><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 4v5"/></svg></div><h3>Sitios web institucionales</h3><p>Sitios profesionales para mostrar servicios, contacto y ubicación, con un diseño claro y responsive.</p></article>
+          <article class="service-card service-card-link reveal" data-file="nfc.tag" style="--i:1">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="13" height="10" rx="1.5"/><path d="M19 10.2a2.6 2.6 0 010 3.6M21.3 8a5.6 5.6 0 010 8"/></svg></div>
+            <h3>Soluciones NFC personalizadas</h3>
+            <p>Diseño y personalización de tarjetas y stickers NFC que conectan un objeto físico con perfiles, redes, contacto, Wi‑Fi, menús o enlaces digitales.</p>
+            <a class="service-link" href="https://proyecto-nfc-five.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver proyecto de soluciones NFC">Ver experiencia NFC <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="service-card reveal" data-file="landing.html" style="--i:2"><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H7l-3 3V5z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Landing pages comerciales</h3><p>Páginas enfocadas en presentar un servicio, captar consultas y conectar con WhatsApp o formularios.</p></article>
+          <article class="service-card reveal" data-file="modelo_ia.js"><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z"/></svg></div><h3>Integraciones con IA</h3><p>Integración de modelos de IA en productos web reales, con foco en casos de uso concretos y no aislados.</p></article>
+          <article class="service-card reveal" data-file="flujo.api" style="--i:1"><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v3M12 16v3M5 12h3M16 12h3"/><circle cx="12" cy="12" r="3.3"/></svg></div><h3>Automatización de tareas</h3><p>Conexión entre formularios, emails, APIs y bases de datos para reducir tareas manuales y centralizar información.</p></article>
+          <article class="service-card reveal" data-file="fix.patch" style="--i:2"><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l2 2 4-4.5"/><path d="M4 6.5L12 3l8 3.5v5c0 5-3.4 8.2-8 9.5-4.6-1.3-8-4.5-8-9.5v-5z"/></svg></div><h3>Mejoras sobre sistemas existentes</h3><p>Corrección, mejora y mantenimiento de sitios o sistemas ya desarrollados, agregando funcionalidades o ajustando errores.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 Proyectos ===== -->
+    <section class="section" id="project">
+      <div class="container">
+        <header class="section-head reveal" data-draw>
+          <div>
+            <span class="section-index mono">§02 — Proyectos</span>
+            <h2 class="section-title">Proyectos</h2>
+            <svg class="swoosh" viewBox="0 0 300 26" aria-hidden="true"><path class="pen" pathLength="1" d="M4 19C13.7 18.5 42.3 16.8 62 16C81.7 15.2 102 14.5 122 14C142 13.5 162 13.1 182 13C202 12.9 223 14.2 242 13.5C261 12.8 287 9.8 296 9"/></svg>
+          </div>
+          <figure class="sh-art" aria-hidden="true">
+            <svg class="art" data-draw viewBox="0 0 140 160">
+              <path class="pen" pathLength="1" d="M70 20C42 20 28 40 30 66C32 98 42 124 70 136C98 124 108 98 110 66C112 40 98 20 70 20Z"/>
+              <path class="pen" pathLength="1" d="M40 30L31 12L54 23M100 30L109 12L86 23"/>
+              <circle class="pen" pathLength="1" cx="52" cy="58" r="15"/>
+              <circle class="pen" pathLength="1" cx="88" cy="58" r="15"/>
+              <circle class="pen" pathLength="1" cx="52" cy="58" r="8"/>
+              <circle class="pen" pathLength="1" cx="88" cy="58" r="8"/>
+              <circle class="pen fill-dot" pathLength="1" cx="52" cy="58" r="2.5"/>
+              <circle class="pen fill-dot" pathLength="1" cx="88" cy="58" r="2.5"/>
+              <path class="pen" pathLength="1" d="M66 74L70 86L74 74"/>
+              <path class="pen" pathLength="1" d="M52 100L58 106L64 100M70 100L76 106L82 100M58 114L64 120L70 114M76 114L82 120"/>
+              <path class="pen" pathLength="1" d="M37 58H22M103 58H118"/>
+              <circle class="pen fill-dot" pathLength="1" cx="18" cy="58" r="3"/>
+              <circle class="pen fill-dot" pathLength="1" cx="122" cy="58" r="3"/>
+              <path class="pen" pathLength="1" d="M10 142C46 135 94 135 130 142M60 134V142M66 134V142M74 134V142M80 134V142"/>
+            </svg>
+            <figcaption class="mono">fig.02 · búho_de_atenea.svg</figcaption>
+          </figure>
+        </header>
+
+        <!-- Mazo: las tarjetas parten apiladas y se reparten en fila -->
+        <div class="deck-wrap reveal">
+          <p class="deck-note hand" data-draw aria-hidden="true"><span class="write">tocá uno para ver el caso ↓</span></p>
+          <div class="deck" id="deck" data-draw>
+            <a class="deck-card" href="#case-1" style="--k:0">
+              <span class="deck-tag hand" aria-hidden="true"><span class="write" style="--wd:1.1s;--wdur:.5s">challenge</span><svg viewBox="0 0 22 26"><path class="pen" pathLength="1" style="--d:1.5s;--dur:.4s" d="M11 2C9 9 13 15 11 23M6 18L11 24L16 18"/></svg></span>
+              <span class="deck-shot"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="portfolio-inversiones.webp" alt="" width="1400" height="628" loading="lazy"></span>
+              <span class="deck-label"><span class="mono">01</span><span class="hand">Inversiones</span></span>
+            </a>
+            <a class="deck-card" href="#case-2" style="--k:1">
+              <span class="deck-tag hand" aria-hidden="true"><span class="write" style="--wd:1.3s;--wdur:.5s">freelance</span><svg viewBox="0 0 22 26"><path class="pen" pathLength="1" style="--d:1.7s;--dur:.4s" d="M11 2C13 9 9 15 11 23M6 18L11 24L16 18"/></svg></span>
+              <span class="deck-shot"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="distrito-fitness-preview.webp" alt="" width="1292" height="781" loading="lazy"></span>
+              <span class="deck-label"><span class="mono">02</span><span class="hand">Distrito Fitness</span></span>
+            </a>
+            <a class="deck-card" href="#case-3" style="--k:2">
+              <span class="deck-tag hand" aria-hidden="true"><span class="write" style="--wd:1.5s;--wdur:.5s">3D + IA</span><svg viewBox="0 0 22 26"><path class="pen" pathLength="1" style="--d:1.9s;--dur:.4s" d="M11 2C9 9 13 15 11 23M6 18L11 24L16 18"/></svg></span>
+              <span class="deck-shot"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="nfc-preview.webp" alt="" width="1181" height="781" loading="lazy"></span>
+              <span class="deck-label"><span class="mono">03</span><span class="hand">NFC</span></span>
+            </a>
+            <a class="deck-card" href="#case-4" style="--k:3">
+              <span class="deck-tag hand" aria-hidden="true"><span class="write" style="--wd:1.7s;--wdur:.5s">en desarrollo</span><svg viewBox="0 0 22 26"><path class="pen" pathLength="1" style="--d:2.1s;--dur:.4s" d="M11 2C13 9 9 15 11 23M6 18L11 24L16 18"/></svg></span>
+              <span class="deck-shot"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="tapa-preview.webp" alt="" width="1877" height="912" loading="lazy"></span>
+              <span class="deck-label"><span class="mono">04</span><span class="hand">Tapa</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Casos de estudio -->
+        <article class="case project-card" id="case-1">
+          <div class="case-copy reveal">
+            <div class="case-num mono">01 / 04 <span>Challenge Técnico · AranguriApps</span></div>
+            <h3 class="case-title project-title">Portfolio de Inversiones</h3>
+            <p class="case-desc project-desc">Aplicación web interactiva para la <span class="mk" data-mk="u">simulación y gestión de carteras</span> de inversión, desarrollada como un desafío técnico clave dentro de un proceso de selección. Permite armar, visualizar y analizar el comportamiento de una cartera <span class="mk" data-mk="u">en tiempo real</span>.</p>
+            <p class="case-callout"><span class="hand lbl">el reto →</span><span class="hand mk" data-mk="o">desafío técnico en un proceso de selección</span></p>
+            <ul class="project-meta">
+              <li><span>Rol</span>Desarrollo frontend · Challenge técnico</li>
+              <li><span>Tipo</span>Aplicación web interactiva</li>
+              <li><span>Estado</span>Desplegado en producción</li>
+            </ul>
+            <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">Simulación</span><span class="tag">Carteras</span></div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/felipelavin22-ux/portfolio-inversiones-final">Ver código ↗</a>
+              <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://portfolio-inversiones-challenge-baon7robj-felipe-portfolio.vercel.app/">Ver app en vivo ↗</a>
+            </div>
+          </div>
+          <div class="case-visual">
+            <button class="case-shot preview-window" type="button" data-img="portfolio-inversiones.png" data-alt="Captura de pantalla del Portfolio de Inversiones" aria-label="Ver imagen del proyecto Portfolio de Inversiones en grande">
+              <span class="win-bar mono" aria-hidden="true"><i></i><i></i><i></i><em>portfolio-inversiones.png</em></span>
+              <img src="portfolio-inversiones.webp" alt="Captura de pantalla del Portfolio de Inversiones" width="1400" height="628" loading="lazy">
+              <span class="preview-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ver imagen completa</span>
+            </button>
+            <div class="case-note hand" data-draw aria-hidden="true"><svg viewBox="0 0 56 40"><path class="pen" pathLength="1" style="--d:1.2s;--dur:.6s" d="M8 36C10 22 22 10 40 6M32 2L41 6L35 13"/></svg><span class="write" style="--wd:1.6s">tocá para ampliar</span></div>
+          </div>
+        </article>
+
+        <article class="case project-card" id="case-2" data-flip="true">
+          <div class="case-copy reveal">
+            <div class="case-num mono">02 / 04 <span>Proyecto freelance</span></div>
+            <h3 class="case-title project-title">Distrito Fitness Center</h3>
+            <p class="case-desc project-desc">Landing page institucional para un gimnasio en Caballito (CABA), con secciones de disciplinas (musculación, CrossFit, Hyrox, calistenia), instalaciones, <span class="mk" data-mk="u">convenio con WellHub</span> y <span class="mk" data-mk="u">contacto directo por WhatsApp</span>.</p>
+            <p class="case-callout"><span class="hand lbl">para un cliente real →</span><span class="hand mk" data-mk="o">gimnasio en Caballito</span></p>
+            <ul class="project-meta">
+              <li><span>Rol</span>Diseño y desarrollo frontend</li>
+              <li><span>Tipo</span>Landing page institucional</li>
+              <li><span>Stack</span>HTML, Tailwind CSS, JavaScript</li>
+              <li><span>Estado</span>Desplegado en producción</li>
+            </ul>
+            <div class="project-tags"><span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span><span class="tag">Landing Page</span></div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/felipelavin22-ux/distrito-fitness-center">Ver código ↗</a>
+              <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://felipelavin22-ux.github.io/distrito-fitness-center/">Ver app en vivo ↗</a>
+            </div>
+          </div>
+          <div class="case-visual">
+            <button class="case-shot preview-window" type="button" data-img="distrito-fitness-preview.png" data-alt="Captura de pantalla del sitio web de Distrito Fitness Center" aria-label="Ver imagen del proyecto Distrito Fitness Center en grande">
+              <span class="win-bar mono" aria-hidden="true"><i></i><i></i><i></i><em>distrito-fitness.html</em></span>
+              <img src="distrito-fitness-preview.webp" alt="Captura de pantalla del sitio web de Distrito Fitness Center" width="1292" height="781" loading="lazy">
+              <span class="preview-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ver imagen completa</span>
+            </button>
+            <div class="case-note hand" data-draw aria-hidden="true"><svg viewBox="0 0 56 40"><path class="pen" pathLength="1" style="--d:1.2s;--dur:.6s" d="M8 36C10 22 22 10 40 6M32 2L41 6L35 13"/></svg><span class="write" style="--wd:1.6s">en producción</span></div>
+          </div>
+        </article>
+
+        <article class="case project-card" id="case-3">
+          <div class="case-copy reveal">
+            <div class="case-num mono">03 / 04 <span>Proyecto personal</span></div>
+            <h3 class="case-title project-title">NFC — Conectá lo físico con lo digital</h3>
+            <p class="case-desc project-desc">Sitio interactivo en 3D (Three.js) que presenta soluciones NFC: tarjetas, stickers y objetos cotidianos conectados a experiencias digitales, con <span class="mk" data-mk="u">modelos 3D navegables</span> en tiempo real. Desarrollado con apoyo de IA para la escena 3D y el código de interacción, sobre una idea y dirección visual propias.</p>
+            <p class="case-callout"><span class="hand lbl">lo mío →</span><span class="hand mk" data-mk="o">idea y dirección visual propias</span></p>
+            <ul class="project-meta">
+              <li><span>Rol</span>Idea, diseño y desarrollo (asistido con IA)</li>
+              <li><span>Tipo</span>Sitio interactivo 3D</li>
+              <li><span>Stack</span>Three.js, JavaScript, WebGL</li>
+              <li><span>Estado</span>Desplegado en producción</li>
+            </ul>
+            <div class="project-tags"><span class="tag">Three.js</span><span class="tag">JavaScript</span><span class="tag">Asistido con IA</span></div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/felipelavin22-ux/ProyectoNFC">Ver código ↗</a>
+              <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://proyecto-nfc-five.vercel.app/">Ver app en vivo ↗</a>
+            </div>
+          </div>
+          <div class="case-visual">
+            <button class="case-shot preview-window" type="button" data-img="nfc-preview.png" data-alt="Captura de pantalla del proyecto NFC, con modelo 3D interactivo" aria-label="Ver imagen del proyecto NFC en grande">
+              <span class="win-bar mono" aria-hidden="true"><i></i><i></i><i></i><em>proyecto-nfc.webgl</em></span>
+              <img src="nfc-preview.webp" alt="Captura de pantalla del proyecto NFC, con modelo 3D interactivo" width="1181" height="781" loading="lazy">
+              <span class="preview-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ver imagen completa</span>
+            </button>
+            <div class="case-note hand" data-draw aria-hidden="true"><svg viewBox="0 0 56 40"><path class="pen" pathLength="1" style="--d:1.2s;--dur:.6s" d="M8 36C10 22 22 10 40 6M32 2L41 6L35 13"/></svg><span class="write" style="--wd:1.6s">probalo en 3D</span></div>
+          </div>
+        </article>
+
+        <article class="case project-card" id="case-4" data-flip="true">
+          <div class="case-copy reveal">
+            <div class="case-num mono">04 / 04 <span>Proyecto propio · En desarrollo</span></div>
+            <h3 class="case-title project-title">Tapa — Gastronomía conectada</h3>
+            <p class="case-desc project-desc">Plataforma web para restaurantes, cafeterías y bares que conecta <span class="mk" data-mk="u">tarjetas NFC y códigos QR</span> con un menú digital, pedidos desde la mesa, promociones y un programa de fidelización por puntos. El panel de administración muestra <span class="mk" data-mk="u">estadísticas de escaneos y ventas</span> por sucursal, y gestiona mesas, equipo y permisos. La demo usa datos ficticios de una cafetería.</p>
+            <p class="case-callout"><span class="hand lbl">importante →</span><span class="hand mk" data-mk="o">aún en desarrollo, no es la versión final</span></p>
+            <ul class="project-meta">
+              <li><span>Rol</span>Idea, diseño y desarrollo (asistido con IA)</li>
+              <li><span>Tipo</span>Plataforma web multi-sucursal · panel de administración</li>
+              <li><span>Stack</span>React, Vite, Supabase (PostgreSQL)</li>
+              <li><span>Estado</span>En desarrollo · demo con datos ficticios</li>
+            </ul>
+            <div class="project-tags"><span class="tag">React</span><span class="tag">Supabase</span><span class="tag">NFC · QR</span><span class="tag">Asistido con IA</span></div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="https://panelgastronomico.vercel.app/">Ver demo en vivo ↗</a>
+              <span class="case-private mono">Código privado</span>
+            </div>
+          </div>
+          <div class="case-visual">
+            <button class="case-shot preview-window" type="button" data-img="tapa-preview.webp" data-alt="Captura del panel de Tapa: dashboard con escaneos NFC y QR, pedidos y fidelización" aria-label="Ver imagen del proyecto Tapa en grande">
+              <span class="win-bar mono" aria-hidden="true"><i></i><i></i><i></i><em>panelgastronomico.vercel.app</em></span>
+              <img src="tapa-preview.webp" alt="Captura del panel de Tapa: dashboard con escaneos NFC y QR, pedidos y fidelización" width="1877" height="912" loading="lazy">
+              <span class="preview-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ver imagen completa</span>
+            </button>
+            <div class="case-note hand" data-draw aria-hidden="true"><svg viewBox="0 0 56 40"><path class="pen" pathLength="1" style="--d:1.2s;--dur:.6s" d="M8 36C10 22 22 10 40 6M32 2L41 6L35 13"/></svg><span class="write" style="--wd:1.6s">datos de demo</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 03 Cómo trabajo ===== -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <header class="section-head reveal" data-draw>
+          <div>
+            <span class="section-index mono">§03 — Proceso</span>
+            <h2 class="section-title">Cómo trabajo</h2>
+            <svg class="swoosh" viewBox="0 0 300 26" aria-hidden="true"><path class="pen" pathLength="1" d="M4 19C13.7 18.5 42.3 16.8 62 16C81.7 15.2 102 14.5 122 14C142 13.5 162 13.1 182 13C202 12.9 223 14.2 242 13.5C261 12.8 287 9.8 296 9"/></svg>
+            <p class="section-lead">Un proceso <span class="mk" data-mk="u">simple y transparente</span>, pensado para que sepas en todo momento en qué etapa está tu proyecto.</p>
+          </div>
+        </header>
+        <div data-draw class="art"><svg class="meander" id="meander" aria-hidden="true"></svg></div>
+        <div class="process-grid">
+          <article class="process-step reveal"><span class="process-num">01</span><h3>Consulta</h3><p>Charlamos sobre tu negocio, qué necesitás y qué problema querés resolver con el sitio.</p></article>
+          <article class="process-step reveal" style="--i:1"><span class="process-num">02</span><h3>Propuesta</h3><p>Te paso alcance, plazos y precio por escrito antes de arrancar, <span class="mk" data-mk="u">sin sorpresas</span> en el camino.</p></article>
+          <article class="process-step reveal" style="--i:2"><span class="process-num">03</span><h3>Desarrollo</h3><p>Construyo el sitio con entregas parciales para que puedas ir viendo avances y pedir ajustes.</p></article>
+          <article class="process-step reveal" style="--i:3"><span class="process-num">04</span><h3>Entrega</h3><p>Publicación, capacitación básica de uso y un período de <span class="mk" data-mk="u">soporte incluido</span> tras el lanzamiento.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 Sobre mí ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head reveal" data-draw>
+          <div>
+            <span class="section-index mono">§04 — Perfil</span>
+            <h2 class="section-title">Sobre mí</h2>
+            <svg class="swoosh" viewBox="0 0 300 26" aria-hidden="true"><path class="pen" pathLength="1" d="M4 19C13.7 18.5 42.3 16.8 62 16C81.7 15.2 102 14.5 122 14C142 13.5 162 13.1 182 13C202 12.9 223 14.2 242 13.5C261 12.8 287 9.8 296 9"/></svg>
+          </div>
+        </header>
+        <div class="about-grid">
+          <figure class="about-art reveal" aria-hidden="true">
+            <svg class="art" data-draw viewBox="0 0 160 160">
+              <path class="pen" pathLength="1" d="M28 146C44 112 64 82 112 30"/>
+              <path class="pen" pathLength="1" d="M36 130C16 128 10 112 12 104C24 108 34 116 36 130Z"/>
+              <path class="pen" pathLength="1" d="M42 118C60 120 70 108 72 98C58 98 46 104 42 118Z"/>
+              <path class="pen" pathLength="1" d="M52 100C34 94 30 78 32 70C44 76 52 86 52 100Z"/>
+              <path class="pen" pathLength="1" d="M60 90C78 92 88 80 90 70C76 70 64 76 60 90Z"/>
+              <path class="pen" pathLength="1" d="M72 76C56 68 54 54 56 46C68 52 74 62 72 76Z"/>
+              <path class="pen" pathLength="1" d="M82 64C100 66 108 54 110 46C96 46 86 52 82 64Z"/>
+              <path class="pen" pathLength="1" d="M112 30L132 18M112 30L136 40M112 30L104 8M132 18L136 40M104 8L132 18"/>
+              <circle class="pen fill-dot" pathLength="1" cx="112" cy="30" r="3.5"/>
+              <circle class="pen fill-dot" pathLength="1" cx="132" cy="18" r="3"/>
+              <circle class="pen fill-dot" pathLength="1" cx="136" cy="40" r="3"/>
+              <circle class="pen fill-dot" pathLength="1" cx="104" cy="8" r="3"/>
+            </svg>
+            <figcaption class="mono"><span>fig.04 · laurel_neuronal.svg</span><span>ingeniería → web</span></figcaption>
+          </figure>
+          <div class="about-copy reveal" style="--i:1">
+            <p>Soy estudiante de la <strong>Tecnicatura en Desarrollo Web</strong> (UNLaM), con formación previa en <strong>Ingeniería Electrónica</strong> (22 materias promocionadas). Combino el <span class="mk" data-mk="u">rigor analítico</span> de la ingeniería con la creatividad del desarrollo web, para construir productos digitales claros, funcionales y bien estructurados — donde la experiencia del usuario y <span class="mk" data-mk="hl">la calidad del código</span> tienen el mismo peso.</p>
+            <span class="hand" data-draw aria-hidden="true"><span class="write" style="--wd:.6s;--wdur:1.2s">— lógica de ingeniero, ojo de diseñador</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 Habilidades ===== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <header class="section-head reveal" data-draw>
+          <div>
+            <span class="section-index mono">§05 — Stack</span>
+            <h2 class="section-title">Habilidades</h2>
+            <svg class="swoosh" viewBox="0 0 300 26" aria-hidden="true"><path class="pen" pathLength="1" d="M4 19C13.7 18.5 42.3 16.8 62 16C81.7 15.2 102 14.5 122 14C142 13.5 162 13.1 182 13C202 12.9 223 14.2 242 13.5C261 12.8 287 9.8 296 9"/></svg>
+          </div>
+          <figure class="sh-art" aria-hidden="true">
+            <svg class="art" data-draw viewBox="0 0 140 140">
+              <circle class="pen" pathLength="1" cx="70" cy="74" r="50"/>
+              <path class="pen" pathLength="1" d="M70 24L113 99H27Z"/>
+              <path class="pen" pathLength="1" d="M70 24V99" stroke-dasharray="1"/>
+              <path class="pen" pathLength="1" d="M70 92H77V99"/>
+              <path class="pen" pathLength="1" d="M42 99A28 28 0 0 1 49 81"/>
+              <path class="pen" pathLength="1" d="M10 130L70 6L130 130"/>
+              <circle class="pen fill-dot" pathLength="1" cx="70" cy="6" r="3"/>
+            </svg>
+            <figcaption class="mono">fig.05 · euclides.svg</figcaption>
+          </figure>
+        </header>
+        <div class="skills-grid">
+          <article class="skill-card reveal" data-level="50" data-draw><div class="skill-name"><img class="skill-icon" src="icon-js.png" alt="" loading="lazy" width="34" height="34"><h3>JavaScript</h3></div><span class="skill-level hand">Intermedio</span><svg class="skill-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M2 9H298"/><path class="pen" pathLength="1" style="--w:.5" d="M2 10C40 8 80 11 120 9S200 8 240 10S280 9 298 8"/></svg></article>
+          <article class="skill-card reveal" data-level="100" data-draw style="--i:1"><div class="skill-name"><img class="skill-icon" src="icon-html.png" alt="" loading="lazy" width="34" height="34"><h3>HTML</h3></div><span class="skill-level hand">Completado</span><svg class="skill-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M2 9H298"/><path class="pen" pathLength="1" style="--w:1" d="M2 9C40 11 80 8 120 10S200 9 240 8S280 10 298 9"/></svg></article>
+          <article class="skill-card reveal" data-level="100" data-draw style="--i:2"><div class="skill-name"><img class="skill-icon" src="icon-git.png" alt="" loading="lazy" width="34" height="34"><h3>Git</h3></div><span class="skill-level hand">Completado</span><svg class="skill-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M2 9H298"/><path class="pen" pathLength="1" style="--w:1" d="M2 10C40 8 80 10 120 8S200 10 240 9S280 8 298 10"/></svg></article>
+          <article class="skill-card reveal" data-level="100" data-draw style="--i:3"><div class="skill-name"><img class="skill-icon" src="icon-css.png" alt="" loading="lazy" width="34" height="34"><h3>CSS</h3></div><span class="skill-level hand">Completado</span><svg class="skill-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M2 9H298"/><path class="pen" pathLength="1" style="--w:1" d="M2 8C40 10 80 9 120 11S200 8 240 10S280 9 298 9"/></svg></article>
+          <article class="skill-card reveal" data-level="50" data-draw style="--i:4"><div class="skill-name"><img class="skill-icon" src="icon-mysql.png" alt="" loading="lazy" width="34" height="34"><h3>MySQL</h3></div><span class="skill-level hand">Intermedio</span><svg class="skill-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M2 9H298"/><path class="pen" pathLength="1" style="--w:.5" d="M2 9C40 11 80 8 120 10S200 8 240 9S280 10 298 8"/></svg></article>
+          <article class="skill-card reveal" data-level="100" data-draw style="--i:5"><div class="skill-name"><span class="skill-icon-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.4 5.2 3.4 8.2s-1.2 5.9-3.4 8.2c-2.2-2.3-3.4-5.2-3.4-8.2S9.8 6.1 12 3.8z"/></svg></span><h3>Inglés</h3></div><span class="skill-level hand">Upper-Intermediate</span><svg class="skill-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M2 9H298"/><path class="pen" pathLength="1" style="--w:1" d="M2 9C40 8 80 11 120 9S200 10 240 8S280 10 298 9"/></svg></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 Formación ===== -->
+    <section class="section" id="education">
+      <div class="container">
+        <header class="section-head reveal" data-draw>
+          <div>
+            <span class="section-index mono">§06 — Trayectoria</span>
+            <h2 class="section-title">Formación y trayectoria</h2>
+            <svg class="swoosh" viewBox="0 0 300 26" aria-hidden="true"><path class="pen" pathLength="1" d="M4 19C13.7 18.5 42.3 16.8 62 16C81.7 15.2 102 14.5 122 14C142 13.5 162 13.1 182 13C202 12.9 223 14.2 242 13.5C261 12.8 287 9.8 296 9"/></svg>
+            <p class="section-lead">La línea se completa progresivamente a medida que avanzás por la sección.</p>
+          </div>
+        </header>
+        <div class="timeline" id="timeline">
+          <div class="timeline-line"><div class="timeline-progress" id="timelineProgress"></div></div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card"><span class="timeline-tag mk" data-mk="o">En curso</span><h3>Tecnicatura en Desarrollo Web</h3><p class="timeline-place">Universidad Nacional de La Matanza (UNLaM)</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card"><span class="timeline-tag">Completado</span><h3>Desarrollo Web con HTML</h3><p class="timeline-place">EducaciónIT</p><button class="certificate-tab" type="button" data-img="Certificado-Desarrollo-Web-con-HTML-EducaciónIT.png" data-alt="Certificado de aprobación del curso Desarrollo Web con HTML de EducaciónIT">▣ Ver certificado</button></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="timeline-tag">Completado</span><h3>Git y Control de Versiones</h3><p class="timeline-place">EducaciónIT</p>
+              <button class="certificate-tab" type="button" data-img="certificado-git.png" data-alt="Certificado de aprobación del curso Git: Desarrollo Colaborativo">▣ Ver certificado</button>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <h3>E-Commerce</h3><p class="timeline-place">Coderhouse</p>
+              <button class="certificate-tab" type="button" data-img="certificado-ecommerce.png" data-alt="Certificado de aprobación del curso E-commerce de Coderhouse">▣ Ver certificado</button>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card"><span class="timeline-tag">Experiencia</span><h3>Soporte Técnico y Atención al Usuario</h3><p class="timeline-place">Tecnolab S.A. · Gestión administrativa</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card"><span class="timeline-tag">Base</span><h3>Ingeniería Electrónica</h3><p class="timeline-place"><span class="mk" data-mk="u">22 materias promocionadas</span> · nociones de PLC</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 07 Contacto ===== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-wrap">
+          <div class="contact-copy reveal">
+            <header class="section-head" data-draw>
+              <span class="section-index mono">§07 — Contacto</span>
+              <div class="section-title-row"><h2 class="section-title">¿Hablamos de <span class="mk" data-mk="o">tu proyecto</span>?</h2><div class="contact-logo"><div class="lg" role="img" aria-label="Logo animado de Felipe Lavin Piriz: ilustración de un desarrollador con auriculares programando en su laptop">
+                  <svg class="lg-orbit" viewBox="0 0 464 464" aria-hidden="true">
+                    <circle class="ring2" cx="232" cy="232" r="226"/>
+                    <g class="lg-spin"><circle class="ring" cx="232" cy="232" r="214"/><circle class="node" cx="232" cy="18" r="6"/><circle class="node-core" cx="232" cy="18" r="2.2"/></g>
+                    <g class="lg-spin rev"><circle class="node" cx="446" cy="232" r="4.5"/><circle class="node" cx="18" cy="232" r="3.5"/></g>
+                  </svg>
+                  <div class="lg-disc">
+                    <img src="logo-anim-base.webp" alt="" width="400" height="400" loading="lazy">
+                    <svg class="lg-fx" viewBox="0 0 400 400" aria-hidden="true">
+                      <defs><radialGradient id="lgGlowG"><stop offset="0" stop-color="#a9c4ff" stop-opacity=".55"/><stop offset="1" stop-color="#a9c4ff" stop-opacity="0"/></radialGradient></defs>
+                      <ellipse class="lg-glow" cx="138" cy="310" rx="64" ry="34" fill="url(#lgGlowG)"/>
+                      <rect class="lg-caret" x="168" y="300" width="3" height="20" rx="1" fill="#d0d4d7"/>
+                      <rect x="303" y="197" width="61" height="42" fill="#141d2b"/>
+                      <g class="lg-code">
+                        <rect style="--t:0s" x="307" y="201" width="19" height="4" rx="2" fill="#3470cc"/>
+                        <rect style="--t:.5s" x="308" y="211" width="4" height="4" rx="2" fill="#3470cc"/>
+                        <rect style="--t:.7s" x="314" y="211" width="23" height="4" rx="2" fill="#3470cc"/>
+                        <rect style="--t:1.1s" x="339" y="211" width="20" height="4" rx="2" fill="#2c3a50"/>
+                        <rect style="--t:1.6s" x="308" y="220" width="10" height="4" rx="2" fill="#3470cc"/>
+                        <rect style="--t:1.9s" x="322" y="220" width="23" height="4" rx="2" fill="#6fa046"/>
+                        <rect style="--t:2.5s" x="308" y="230" width="5" height="4" rx="2" fill="#3470cc"/>
+                        <rect style="--t:2.7s" x="314" y="230" width="20" height="4" rx="2" fill="#3470cc"/>
+                      </g>
+                      <rect class="lg-caret2" x="337" y="229" width="1.6" height="6" fill="#a9c4ff"/>
+                      <g class="lg-blink">
+                        <ellipse cx="164.5" cy="156" rx="8.5" ry="11.5" fill="#f9cba3"/>
+                        <ellipse cx="214.5" cy="156" rx="9" ry="11.5" fill="#f9cba3"/>
+                        <path d="M157 158q7.5 4 15 0M206 158q8.5 4 17 0" fill="none" stroke="#0a0f18" stroke-width="2.4" stroke-linecap="round"/>
+                      </g>
+                      <g class="lg-waves" fill="none" stroke="#8fb0ff" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M104 141q-5 9 0 18"/><path d="M96 135q-9 15 0 30"/><path d="M88 129q-13 21 0 42"/>
+                        <path d="M298 141q5 9 0 18"/><path d="M306 135q9 15 0 30"/><path d="M314 129q13 21 0 42"/>
+                      </g>
+                    </svg>
+                    <img class="lg-bubble" src="logo-anim-burbuja.webp" alt="" width="74" height="72">
+                  </div>
+                </div></div></div>
+              <p class="section-lead">Contame qué necesitás y te respondo con una <span class="mk" data-mk="u">propuesta concreta</span>. Disponible para proyectos freelance y oportunidades como Desarrollador Web Junior.</p>
+            </header>
+            <div class="contact-row">
+              <a class="btn btn-primary" href="https://wa.me/5491167214648" target="_blank" rel="noopener">Escribime por WhatsApp ↗</a>
+              <div class="contact-links" aria-label="Enlaces de contacto">
+                <a class="contact-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=felipe.lavin2208@gmail.com" target="_blank" rel="noopener" aria-label="Gmail">
+                  <span class="tooltip">Gmail</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+                </a>
+                <a class="contact-link" href="https://www.linkedin.com/in/felipe-lavin-piriz" target="_blank" rel="noopener" aria-label="LinkedIn">
+                  <span class="tooltip">LinkedIn</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 014 0v4M11 17v-7"/></svg>
+                </a>
+                <a class="contact-link" href="https://wa.me/5491167214648" target="_blank" rel="noopener" aria-label="WhatsApp">
+                  <span class="tooltip">WhatsApp</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21l1.5-4.5A8 8 0 1112 20a8 8 0 01-4.5-1.5L3 21z"/><path d="M9 9c0 3 3 6 6 6" stroke-linecap="round"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <figure class="temple reveal" style="--i:1" aria-hidden="true">
+            <svg class="art" data-draw viewBox="0 0 200 140">
+              <path class="pen" pathLength="1" d="M12 46L100 8L188 46Z"/>
+              <path class="pen" pathLength="1" d="M16 46H184V56H16Z"/>
+              <path class="pen" pathLength="1" d="M74 36L100 22L126 36L100 42Z"/>
+              <circle class="pen fill-dot" pathLength="1" cx="100" cy="22" r="2.5"/>
+              <circle class="pen fill-dot" pathLength="1" cx="74" cy="36" r="2.5"/>
+              <circle class="pen fill-dot" pathLength="1" cx="126" cy="36" r="2.5"/>
+              <circle class="pen fill-dot" pathLength="1" cx="100" cy="42" r="2.5"/>
+              <path class="pen" pathLength="1" d="M28 56V112M40 56V112M74 56V112M86 56V112M114 56V112M126 56V112M160 56V112M172 56V112"/>
+              <path class="pen" pathLength="1" d="M24 60H44M70 60H90M110 60H130M156 60H176"/>
+              <path class="pen" pathLength="1" d="M10 112H190V120H10ZM4 120H196V128H4Z"/>
+            </svg>
+            <figcaption><span class="greek" lang="grc">Γνῶθι σεαυτόν</span><span class="mono">«conocete a vos mismo» · fig.07 · templo_de_delfos.svg</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Felipe Lavin Piriz · Desarrollador Web Junior</span>
+      <span>© <span id="year"></span> Felipe Lavin Piriz</span>
+    </div>
+    <div class="container footer-legal">
+      Este sitio no utiliza cookies de seguimiento ni scripts de analítica de terceros. Los únicos datos que se comparten son los que envíes voluntariamente a través de los canales de contacto (Gmail, LinkedIn o WhatsApp).
+    </div>
+  </footer>
+
+  <div class="modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeImgModal" type="button" aria-label="Cerrar">×</button>
+      <img id="modalImg" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+      const header = $('#siteHeader');
+      const navLinks = $('#navLinks');
+      const navToggle = $('#navToggle');
+      const themeToggle = $('#theme-toggle');
+      const timeline = $('#timeline');
+      const progress = $('#timelineProgress');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = matchMedia('(pointer: fine)').matches;
+
+      // Tema: OFF = noche, ON = día. Se guarda en localStorage.
+      const metaTheme = $('meta[name="theme-color"]');
+      const applyTheme = light => {
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+        metaTheme.content = light ? '#FBFBFE' : '#080C26';
+      };
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('felipe-theme'); } catch (e) {}
+      themeToggle.checked = savedTheme === 'light';
+      applyTheme(themeToggle.checked);
+      themeToggle.addEventListener('change', () => {
+        applyTheme(themeToggle.checked);
+        try { localStorage.setItem('felipe-theme', themeToggle.checked ? 'light' : 'dark'); } catch (e) {}
+      });
+
+      // Navbar redimensionable + progreso de la línea de tiempo.
+      const onScroll = () => {
+        header.classList.toggle('scrolled', scrollY > 18);
+        if (!timeline) return;
+        const rect = timeline.getBoundingClientRect();
+        const start = innerHeight * .72;
+        const end = innerHeight * .25;
+        const passed = Math.min(rect.height, Math.max(0, start - rect.top));
+        const pct = Math.max(0, Math.min(100, ((passed - end) / Math.max(1, rect.height - end)) * 100));
+        progress.style.height = pct + '%';
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      onScroll();
+
+      // Sección activa en el menú.
+      const anchors = $$('.nav-link');
+      const spy = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          anchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      $$('main section[id]').forEach(s => spy.observe(s));
+
+      navToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open);
+        navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      });
+      anchors.forEach(a => a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }));
+
+      /* ---------- Trazos a mano: subrayados, óvalos y resaltados ----------
+         Ruido determinístico + curvas Catmull-Rom (técnica de Marginalia). */
+      const rand = seed => {
+        let s = (Math.floor(seed * 9973) ^ 0x9e3779b9) >>> 0;
+        return () => {
+          s = (s + 0x6d2b79f5) >>> 0; let t = s;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      };
+      const r1 = n => Math.round(n * 10) / 10;
+      const smooth = pts => {
+        let d = 'M' + r1(pts[0][0]) + ' ' + r1(pts[0][1]);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+          d += 'C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(r1).join(' ');
+        }
+        return d;
+      };
+      const ovalPath = (w, h, seed) => {
+        const R = rand(seed), cx = w / 2, cy = h / 2, rx = Math.max(4, w / 2 - 3), ry = Math.max(4, h / 2 - 3);
+        const start = -2.5 + R() * .6, sweep = Math.PI * 2 * (1.1 + R() * .08), pts = [];
+        for (let i = 0; i <= 30; i++) {
+          const t = i / 30, a = start + sweep * t, k = 1.04 - .09 * t + (R() - .5) * .03;
+          pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k + (t - .5) * 2]);
+        }
+        return smooth(pts);
+      };
+      const underlinePath = (w, h, seed) => {
+        const R = rand(seed), y = h - 4, pts = [];
+        for (let i = 0; i <= 8; i++) pts.push([2 + ((w - 4) * i) / 8, y + Math.sin(i * 1.3 + R() * 2) * 1.3 - i * .22]);
+        const e = pts[pts.length - 1];
+        pts.push([e[0] - w * (.18 + R() * .1), e[1] + 3.4]);
+        return smooth(pts);
+      };
+      const highlightPath = (w, h, seed) => {
+        const R = rand(seed), y = h * .62, pts = [];
+        for (let i = 0; i <= 6; i++) pts.push([-2 + ((w + 4) * i) / 6, y + (R() - .5) * 2.4]);
+        return smooth(pts);
+      };
+      const NS = 'http://www.w3.org/2000/svg';
+      const marks = $$('.mk');
+      const drawMark = (el, idx) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
+        if (!w || !h) return;
+        // Un óvalo sobre un texto que ocupa varias líneas queda mal: en ese caso se subraya.
+        const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+        const kind = el.dataset.mk === 'o' && h > fs * 1.9 ? 'u' : el.dataset.mk;
+        let svg = el.querySelector(':scope > svg');
+        if (!svg) {
+          svg = document.createElementNS(NS, 'svg');
+          svg.setAttribute('aria-hidden', 'true');
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('class', 'pen');
+          p.setAttribute('pathLength', '1');
+          svg.appendChild(p);
+          el.appendChild(svg);
+        }
+        const pad = kind === 'o' ? [Math.max(10, Math.min(h * .3, 22)), Math.max(5, Math.min(h * .16, 12))] : [2, 0];
+        const W = w + pad[0] * 2, H = kind === 'u' ? 12 : h + pad[1] * 2;
+        svg.setAttribute('width', W); svg.setAttribute('height', H);
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.style.left = -pad[0] + 'px';
+        svg.style.top = kind === 'u' ? (h - 4) + 'px' : -pad[1] + 'px';
+        const seed = (idx + 1) * 7.3;
+        svg.firstChild.setAttribute('d', kind === 'o' ? ovalPath(W, H, seed) : kind === 'hl' ? highlightPath(W, H, seed) : underlinePath(W, H, seed));
+      };
+      const layoutMarks = () => marks.forEach((m, i) => { if (!m.hasAttribute('data-manual') || m.dataset.ready) drawMark(m, i); });
+      layoutMarks();
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layoutMarks, 150); });
+      if (document.fonts) document.fonts.ready.then(layoutMarks);
+
+      // Escalonado automático de los trazos dentro de cada ilustración.
+      $$('[data-draw]').forEach(group => {
+        $$('.pen', group).forEach((p, i) => { if (!p.style.getPropertyValue('--d')) p.style.setProperty('--d', (i * 0.09).toFixed(2) + 's'); });
+      });
+
+      /* ---------- Revelado al hacer scroll ---------- */
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add('in-view', 'in');
+          obs.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: .12 });
+      $$('.reveal, [data-draw], .case').forEach(el => io.observe(el));
+      marks.forEach(m => { if (!m.hasAttribute('data-manual') && !m.closest('#heroSub')) io.observe(m); });
+
+      /* ---------- Typewriter (Aceternity) + óvalo al terminar ---------- */
+      const plainPart = 'Desarrollador ';
+      const accentPart = 'Web Junior';
+      const typewriterPlain = $('#typewriter-plain');
+      const typewriter = $('#typewriter');
+      const twAccent = $('#twAccent');
+      const heroSub = $('#heroSub');
+      const finishTitle = () => {
+        twAccent.dataset.ready = '1';
+        drawMark(twAccent, 99);
+        requestAnimationFrame(() => requestAnimationFrame(() => twAccent.classList.add('in')));
+        setTimeout(() => heroSub.classList.add('in'), 200);
+        setTimeout(() => $$('.mk', heroSub).forEach(m => m.classList.add('in')), 900);
+      };
+      if (reduceMotion) {
+        typewriterPlain.textContent = plainPart;
+        typewriter.textContent = accentPart;
+        finishTitle();
+      } else {
+        let i = 0;
+        const type = () => {
+          if (i < plainPart.length) { typewriterPlain.textContent += plainPart[i++]; setTimeout(type, 62); }
+          else if (i < plainPart.length + accentPart.length) { typewriter.textContent += accentPart[i - plainPart.length]; i++; setTimeout(type, 62); }
+          else finishTitle();
+        };
+        setTimeout(type, 380);
+      }
+
+      /* ---------- Celda iluminada bajo el puntero (Synapse) ---------- */
+      const hero = $('#hero'), cell = $('#gridCell');
+      if (finePointer && !reduceMotion) hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect(), c = 56;
+        const x = Math.floor((e.clientX - r.left) / c) * c - 1, y = Math.floor((e.clientY - r.top) / c) * c - 1;
+        cell.style.transform = `translate(${x}px,${y}px)`;
+      });
+
+      /* ---------- Icosaedro (sólido platónico) en alambre, girando ---------- */
+      const ico = $('#ico');
+      if (ico) {
+        const t = (1 + Math.sqrt(5)) / 2;
+        const V = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+        const E = [];
+        for (let a = 0; a < 12; a++) for (let b = a + 1; b < 12; b++) {
+          const d = Math.hypot(V[a][0]-V[b][0], V[a][1]-V[b][1], V[a][2]-V[b][2]);
+          if (Math.abs(d - 2) < .01) E.push([a, b]);
+        }
+        const lines = E.map(() => { const l = document.createElementNS(NS, 'line'); ico.appendChild(l); return l; });
+        const dots = V.map(() => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '2.6'); ico.appendChild(c); return c; });
+        const S = 46;
+        let ang = 0.6, visible = true;
+        const render = () => {
+          const ca = Math.cos(ang), sa = Math.sin(ang), cb = Math.cos(ang * .7 + .4), sb = Math.sin(ang * .7 + .4);
+          const P = V.map(([x, y, z]) => {
+            const x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
+            const y2 = y * cb - z1 * sb, z2 = y * sb + z1 * cb;
+            return [x1 * S, y2 * S, z2];
+          });
+          E.forEach(([a, b], i) => {
+            const l = lines[i];
+            l.setAttribute('x1', r1(P[a][0])); l.setAttribute('y1', r1(P[a][1]));
+            l.setAttribute('x2', r1(P[b][0])); l.setAttribute('y2', r1(P[b][1]));
+            l.style.opacity = (P[a][2] + P[b][2] < 0 ? .3 : .9);
+          });
+          P.forEach((p, i) => { dots[i].setAttribute('cx', r1(p[0])); dots[i].setAttribute('cy', r1(p[1])); dots[i].style.opacity = p[2] < 0 ? .35 : 1; });
+        };
+        render();
+        if (!reduceMotion) {
+          new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(loop); }).observe(ico);
+          let last = 0;
+          const loop = now => {
+            if (!visible) return;
+            if (now - last > 33) { ang += .012; render(); last = now; }
+            requestAnimationFrame(loop);
+          };
+        }
+      }
+
+      /* ---------- Meandro griego que une los pasos del proceso ---------- */
+      const meander = $('#meander');
+      const buildMeander = () => {
+        const w = meander.clientWidth || 1000, u = 34, n = Math.max(4, Math.floor((w - 4) / u));
+        let d = `M2 2H${r1(n * u + 2)}M2 32H${r1(n * u + 2)}`;
+        for (let k = 0; k < n; k++) {
+          const x = 2 + k * u;
+          d += `M${x} 32V8H${x + 24}V26H${x + 10}V16H${x + 17}`;
+        }
+        meander.setAttribute('viewBox', `0 0 ${n * u + 4} 34`);
+        meander.innerHTML = `<path class="pen" pathLength="1" d="${d}"/>`;
+      };
+      if (meander) { buildMeander(); addEventListener('resize', () => { clearTimeout(meander._t); meander._t = setTimeout(buildMeander, 200); }); }
+
+      /* ---------- Mazo de proyectos: de una pila a una fila (Marginalia) ---------- */
+      const deck = $('#deck');
+      if (deck && !reduceMotion) {
+        const pile = () => {
+          if (deck.classList.contains('in')) return;
+          const box = deck.getBoundingClientRect();
+          $$('.deck-card', deck).forEach((c, i) => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty('--px', r1(box.left + box.width / 2 - (r.left + r.width / 2)) + 'px');
+            c.style.setProperty('--py', (i * 6 + 30) + 'px');
+            c.style.setProperty('--pr', [-9, 4, 11, -5][i % 4] + 'deg');
+          });
+        };
+        $$('.deck-card', deck).forEach(c => c.style.transition = 'none');
+        pile();
+        deck.offsetWidth;
+        $$('.deck-card', deck).forEach(c => c.style.transition = '');
+      }
+
+      /* ---------- Capturas de proyectos: inclinación 3D bajo el puntero ---------- */
+      if (finePointer && !reduceMotion) $$('.case-shot').forEach(shot => {
+        shot.addEventListener('pointermove', e => {
+          const r = shot.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          shot.style.transform = `rotateY(${r1(x * 8)}deg) rotateX(${r1(-y * 8)}deg)`;
+        });
+        shot.addEventListener('pointerleave', () => { shot.style.transform = ''; });
+      });
+
+      /* ---------- Modal de imagen (certificados y capturas) ---------- */
+      const modal = $('#imgModal');
+      const modalImg = $('#modalImg');
+      const closeImgBtn = $('#closeImgModal');
+      let lastTrigger = null;
+      const closeModal = () => {
+        if (!modal.classList.contains('open')) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastTrigger) lastTrigger.focus();
+      };
+      $$('[data-img]').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          lastTrigger = trigger;
+          modalImg.src = trigger.getAttribute('data-img');
+          modalImg.alt = trigger.getAttribute('data-alt') || '';
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          closeImgBtn.focus();
+        });
+      });
+      closeImgBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      $('#year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
